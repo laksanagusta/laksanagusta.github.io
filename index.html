@@ -3,54 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dika Laksana Gusta is a Jakarta-based software engineer building AI-powered web applications, backend systems, and Agentic AI solutions.">
-  <meta name="theme-color" content="#fcfcfc">
+  <meta name="description" content="Selected work and experience of Dika Laksana, a software engineer based in Jakarta, Indonesia.">
+  <meta name="theme-color" content="#fafafa">
   <title>Dika Laksana</title>
   <link rel="icon" href="assets/favicon-white-circle.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/favicon-img-4463.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script defer src="motion.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <main class="portfolio" id="main">
-    <header class="identity">
-      <h1>Dika Laksana</h1>
-      <p class="eyebrow">Software engineer</p>
+  <a class="skip-link" href="#work">Skip to selected work</a>
+  <main class="portfolio">
+    <header class="column">
+      <div class="identity">
+        <h1>Dika Laksana</h1>
+        <span aria-hidden="true">/</span>
+        <p>Senior Software Engineer at <strong class="employer">McEasy</strong></p>
+      </div>
+      <p class="bio">I’m a Jakarta-based software engineer specializing in AI-powered web applications, backend systems, and Agentic AI solutions. Since 2019, I’ve built and contributed to digital products across&nbsp;<span class="companies">
+        <img src="assets/portfolio/bosowa.png" alt="Bosowa">
+        <img src="assets/portfolio/mileapp.png" alt="MileApp">
+        <img src="assets/portfolio/sirclo.png" alt="SIRCLO">
+        <img src="assets/portfolio/mceasy-icon.png" alt="McEasy">
+      </span>. Currently, I work as IT Staff at a government institution, where I design and develop AI-powered prototypes for risk management, expense extraction, and operational workflows.</p>
     </header>
-    <section aria-label="About me">
-      <p class="bio-copy">I’m a Jakarta-based software engineer specializing in AI-powered web applications, backend systems, and <em class="serif-emphasis">Agentic AI</em> solutions. Since 2019, I’ve built and contributed to digital products across <span class="company-name">Bosowa</span>, <span class="company-name">MileApp</span>, <span class="company-name">SIRCLO</span>, and <span class="company-name">McEasy</span>. Currently, I work as IT Staff at a government institution, where I design and develop AI-powered prototypes for risk management, expense extraction, and operational workflows.</p>
-      <p class="social">You can reach me at <a href="https://www.threads.com/dikalaksana_" target="_blank" rel="noopener noreferrer">@dikalaksana_</a> and via <a href="mailto:gustalaksanadika@gmail.com" target="_blank" rel="noopener noreferrer">email</a> or see my code on <a href="https://github.com/laksanagusta" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-    </section>
-    <section class="writing" aria-labelledby="writings-heading">
-      <h2 class="eyebrow" id="writings-heading">Writtings</h2>
-      <article>
-        <h3 class="writing-title"><a href="https://medium.com/@dikalaksana22/bootleg-the-biggest-heartbreak-of-my-life-prince-of-rome-0eb947a6760c" target="_blank" rel="noopener noreferrer">Prince of Rome</a></h3>
-        <p>When I was around ten years old, I would often stay awake late into the night just to watch Francesco Totti play on TV...</p>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="column section-heading">
+        <h2 id="work-title">Selected work</h2>
+      </div>
+      <article class="project">
+          <div class="stage clouds">
+            <img src="assets/portfolio/manrisk.png" alt="Manrisk dashboard and document assistant" fetchpriority="high">
+          </div>
+          <div class="caption">
+            <div><h3>Manrisk</h3>Risk management platform</div>
+            <a href="assets/portfolio/manrisk.png" aria-haspopup="dialog" aria-label="Read case study for Manrisk">Read case study →</a>
+          </div>
+          <template>
+            <p>Teams need a way to turn meeting notes into risks they can track. Manrisk brings document review, a risk register and progress monitoring into one workspace.</p>
+            <p>The assistant starts a draft from a meeting document. The dashboard then puts the risk trend beside a breakdown by category, so the team can see what changed and where to look next.</p>
+          </template>
       </article>
     </section>
-    <section class="contact" aria-labelledby="contact-heading">
-      <h2 class="eyebrow" id="contact-heading">Contact</h2>
-      <p class="contact-lead">Interested in building practical systems for real operations?</p>
-      <p>I am open to focused engineering conversations around backend systems, internal tools, AI-assisted workflows, fleet/logistics platforms, and commerce infrastructure.</p>
-      <div class="action-row">
-        <a class="button" href="#contact-options" data-contact-trigger aria-haspopup="dialog" aria-expanded="false">Discuss a project</a>
-        <a class="button button-secondary" href="assets/dika-laksana-cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV PDF in a new tab">Download CV</a>
-      </div>
+
+    <section class="column">
+      <h2>Experience</h2>
+      <ul class="experience">
+        <li><strong>McEasy</strong><span>Senior Software Engineer II</span><span>Sep 2023 – May 2025</span></li>
+        <li><strong>SIRCLO</strong><span>Associate Software Engineer</span><span>Mar 2022 – May 2023</span></li>
+        <li><strong>MileApp</strong><span>Backend Engineer</span><span>Feb 2021 – Feb 2022</span></li>
+        <li><strong>Bosowa</strong><span>Software Engineer</span><span>May 2019 – Sep 2020</span></li>
+      </ul>
     </section>
-    <footer class="updated">Updated On <time datetime="2026-09-07">Sep 7, 2026</time></footer>
-  </main>
-  <dialog class="contact-popover" id="contact-options" aria-labelledby="contact-options-title">
-    <div class="popover-card">
-      <button class="popover-close" type="button" data-contact-close aria-label="Close contact options"><svg class="popover-close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-      <h2 id="contact-options-title">Choose a way to connect</h2>
-      <div class="contact-options">
-        <a class="contact-option" href="mailto:gustalaksanadika@gmail.com?subject=Let%E2%80%99s%20discuss%20a%20project" target="_blank" rel="noopener noreferrer"><span class="contact-option-label">Email</span><span class="contact-option-value">gustalaksanadika@gmail.com</span><span class="contact-option-arrow" aria-hidden="true">↗</span></a>
-        <a class="contact-option" href="https://wa.me/6281336110224" target="_blank" rel="noopener noreferrer"><span class="contact-option-label">WhatsApp</span><span class="contact-option-value">Chat on WhatsApp</span><span class="contact-option-arrow" aria-hidden="true">↗</span></a>
+
+    <section class="column">
+      <div class="section-heading">
+        <h2>Kind words</h2>
+        <div class="controls" title="Only one testimonial is available">
+          <span>1 / 4</span>
+          <button type="button" aria-label="Previous testimonial" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" aria-label="Next testimonial" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
+      <figure>
+        <blockquote>“If you have an idea and aren’t sure how to build it, reach out to Dika. He’ll help you turn it into working software.”</blockquote>
+        <figcaption class="author">
+          <img src="assets/portfolio/wildan.webp" width="28" height="28" alt="">
+          <span><span>Joko Arif</span> · Senior Frontend Engineer</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="column">
+      <h2>Contributions</h2>
+      <figure class="activity">
+        <div class="heatmap" aria-hidden="true"></div>
+        <figcaption>
+          4,280 contributions in the last year
+          <span class="legend" aria-hidden="true">Less <i></i><i></i><i></i><i></i><i></i> More</span>
+        </figcaption>
+      </figure>
+    </section>
+    <footer class="column"><time id="clock">4:55am</time> in Jakarta, Indonesia</footer>
+  </main>
+  <dialog aria-labelledby="study-title">
+    <div class="study">
+      <div class="section-heading">
+        <h2 id="study-title"></h2>
+        <form method="dialog"><button aria-label="Close case study">×</button></form>
+      </div>
+      <div id="study-content"></div>
     </div>
   </dialog>
-  <script src="script.js" defer></script>
 </body>
 </html>

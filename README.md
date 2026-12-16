@@ -1,12 +1,13 @@
-# Dika Laksana Gusta — Portfolio
+# Dika Laksana — Portfolio
 
-Static HTML and CSS implementation of the Personal Web Figma reference (node `7:2`). No build step or JavaScript runtime is required.
+Run `python3 -m http.server 4173` and open [the homepage](http://localhost:4173/) or [the engagement gallery](http://localhost:4173/engagement/). The site uses static HTML, CSS and JavaScript. No build step is required.
 
-Run locally with `python3 -m http.server 4173`, then open http://localhost:4173.
+- `index.html` contains the profile, Manrisk feature, experience, testimonial, contributions and Jakarta clock.
+- `engagement/index.html` serves the interactive gallery of 21 prints from seven photos at `/engagement/`. Its gallery script handles drag, pan, reset and full-photo viewing.
+- `styles.css` supplies both layouts and the [design system](http://localhost:4173/design-system.html). Keep that page and [DESIGN.md](DESIGN.md) in sync.
+- `script.js` handles the case study dialog, the contribution snapshot and the clock.
+- `assets/portfolio/`, `assets/engagement/` and `assets/fonts/` contain local artwork, optimized photographs and licensed fonts.
 
-- `index.html`: portfolio.
-- `design-system.html`: live token and component reference.
-- `styles.css`: shared styling and responsive layout.
-- `DESIGN.md`: design rules and source limitations.
+The Manrisk link opens a local summary based on the supplied screenshot. The Wonder frame shows one testimonial with a 1 / 4 counter. Its arrows stay disabled until additional quotes are available. The contribution grid and total reproduce the design snapshot.
 
-The existing GitHub Pages workflow publishes the repository on pushes to `main`. Fonts load from Google Fonts with local system fallbacks. “Discuss a project” opens an accessible popover with Email and WhatsApp options. “Download CV” opens `assets/dika-laksana-cv.pdf` in a new tab. The “Prince of Rome” writing preview links to its full Medium article.
+The existing GitHub Pages workflow publishes on pushes to `main`. All internal asset paths are relative so both routes work under a project subdirectory.
