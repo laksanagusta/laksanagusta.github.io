@@ -22,6 +22,7 @@
   --caption: #625d54;
   --gallery: #f5f5f5;
   --blue-ink: #233c78;
+  --print-accent: #b65d43;
   --level-1: #bfdbfe;
   --level-2: #60a5fa;
   --level-3: #2563eb;
@@ -47,18 +48,10 @@ img { display: block; max-width: 100%; }
 .portfolio > .column:not(footer), .system, .system section { display: flex; flex-direction: column; gap: 24px; }
 
 /* Profile */
-.identity, .identity p, .employer { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.identity, .identity p { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
 .identity p { column-gap: 6px; }
-.employer { gap: 5px; }
-.employer::before {
-  content: '';
-  width: 48px;
-  height: 20px;
-  border-radius: 3px;
-  background: url('assets/portfolio/mceasy.png') center / 155% no-repeat;
-}
 .bio { text-indent: 3px; }
-.companies { display: inline-flex; margin-inline: 5px 1px; isolation: isolate; }
+.companies { display: inline-flex; align-items: center; vertical-align: middle; height: 0; gap: 2px; margin-inline: 5px 1px; }
 .companies img {
   width: 22px;
   height: 22px;
@@ -69,12 +62,8 @@ img { display: block; max-width: 100%; }
   outline: 1px solid rgb(0 0 0 / 8%);
   outline-offset: -1px;
 }
-.companies img + img { margin-left: -6px; }
-.companies img:nth-child(1) { z-index: 3; }
-.companies img:nth-child(2) { z-index: 2; }
-.companies img:nth-child(3) { z-index: 1; }
-
 /* Section navigation */
+.portfolio section h2, .system section h2 { color: var(--body); }
 .section-heading, .controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .section-heading + figure { margin-top: -8px; }
 button {
@@ -142,10 +131,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .experience { list-style: none; padding: 0; border-top: 1px solid var(--divider); }
 .experience li { display: grid; grid-template-columns: 1fr 1fr auto; align-items: baseline; gap: 24px; padding-block: 18px; border-bottom: 1px solid var(--divider); }
 .experience li span:last-child { white-space: nowrap; }
-blockquote { font-size: 18px; color: var(--ink); }
-.author { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
-.author img { border-radius: 8px; }
-.author span span { color: var(--ink); }
+blockquote { color: var(--ink); }
+.author { display: flex; align-items: center; flex-wrap: wrap; column-gap: 6px; margin-top: 24px; }
+.author span:first-child { color: var(--ink); }
 .activity { margin: 4px; padding: 16px; border-radius: 12px; border: 1px solid var(--divider); }
 .heatmap { display: grid; grid-template-columns: repeat(53, minmax(0, 1fr)); gap: 2px; margin-bottom: 16px; }
 .heatmap i, .legend i { width: 9px; max-width: 100%; aspect-ratio: 1; border-radius: 2px; background: var(--divider); }
@@ -162,8 +150,9 @@ footer { min-height: 31px; line-height: 20px; }
 .gallery main { height: 100dvh; display: flex; flex-direction: column; padding-top: 80px; gap: 16px; }
 .gallery header { display: flex; align-items: center; gap: 16px; }
 .gallery h1 { flex: none; line-height: 32px; }
-.gallery header p { margin-left: auto; text-align: right; color: #696970; }
+.gallery header p { margin-left: auto; text-align: right; color: rgb(111 111 111 / 40%); }
 #reset { flex: none; border-radius: 6px; color: #6f6f6f; }
+#reset:focus-visible { outline-color: var(--body); outline-offset: 2px; }
 #reset svg { stroke-width: 1.75; }
 .viewport { position: relative; flex: 1; min-height: 0; }
 .edges, .edges i, .edges::after { position: absolute; inset: 0; pointer-events: none; }
@@ -240,9 +229,9 @@ footer { min-height: 31px; line-height: 20px; }
 .print.landscape img, .print.landscape::after { width: 204px; height: 170px; }
 .print.landscape figcaption { inset: 70.5px auto auto 142.5px; width: 182px; transform: rotate(-90deg); }
 
-#viewer { width: fit-content; max-width: none; max-height: calc(100dvh - 16px); border-radius: 0; background: transparent; }
+#viewer { width: fit-content; max-width: none; max-height: calc(100dvh - 16px); padding-top: 4px; border-radius: 0; background: transparent; }
 #viewer::backdrop { background: rgb(0 0 0 / 65%); }
-#viewer button { margin: 0 0 8px auto; width: 36px; height: 36px; background: var(--paper); color: var(--ink); }
+#viewer button { margin: 0 4px 8px auto; width: 36px; height: 36px; background: var(--paper); color: var(--ink); }
 #viewer figure {
   width: min(48dvh, 100dvw - 32px);
   border: 1px solid var(--edge);
@@ -253,7 +242,7 @@ footer { min-height: 31px; line-height: 20px; }
 }
 #viewer .landscape { display: grid; grid-template-columns: minmax(0,1fr) 48px; width: min(112dvh, 100dvw - 32px); }
 #viewer img { width: 100%; outline: 1px solid #221d1533; outline-offset: -1px; }
-#viewer button:focus-visible { outline: 2px solid var(--paper); outline-offset: -3px; box-shadow: inset 0 0 0 2px var(--blue-ink); }
+#viewer button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
 #viewer .landscape time { font-size: min(2.4dvh, 3.6vw, 24px); }
 #viewer figcaption {
   display: flex;
@@ -290,7 +279,6 @@ footer { min-height: 31px; line-height: 20px; }
   .identity > span { display: none; }
   .identity p { margin-top: 4px; }
   .bio { text-indent: 0; }
-  .companies { vertical-align: middle; }
   .experience li { grid-template-columns: 1fr auto; gap: 4px 12px; }
   .experience li span:first-of-type { grid-row: 2; grid-column: 1 / -1; }
   .activity { margin-inline: 0; padding: 12px; }
@@ -302,15 +290,17 @@ footer { min-height: 31px; line-height: 20px; }
 
 /* Pointer feedback never delays a keyboard action. */
 @media (hover: hover) and (pointer: fine) {
+  #reset:hover { color: var(--ink); background: transparent; }
   button:enabled:hover { color: var(--ink); background: var(--divider); }
   .caption a:hover { text-decoration: underline; }
 }
 .pointer-input :is(button:enabled, .caption a):active { opacity: .72; }
-.board .print.held {
+.board .print:is(:active, .held) {
+  border-color: var(--print-accent);
   cursor: grabbing;
   box-shadow: 0 12px 24px -6px #0003, 0 4px 8px -3px #0002;
 }
-.board .print:focus-visible { outline: 2px solid var(--blue-ink); }
+.board .print:focus-visible { outline: 2px solid var(--print-accent); outline-offset: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .pointer-input :is(button:enabled, .caption a) { transition: transform 100ms var(--ease-out); }
   .pointer-input :is(button:enabled, .caption a):active { transform: scale(.97); transition-duration: 140ms; }
