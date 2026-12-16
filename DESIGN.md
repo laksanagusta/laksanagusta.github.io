@@ -13,29 +13,30 @@ The [homepage](https://app.wonder.so/share/dika/files/01a1b3f1-27cf-7d76-85a6-1f
 | Caption | #625D54 | Project description |
 | Gallery | #F5F5F5 | Wall behind the photographs |
 | Blue ink | #233C78 | Handwritten captions or dates |
+| Print accent | #B65D43 | Pressed border and keyboard focus outline on gallery prints |
 | Activity | #BFDBFE, #60A5FA, #2563EB, #1E3A8A | Increasing contribution levels |
 | Body and headings | Geist Mono, 14px, 1.66667 line height | Regular copy and medium headings |
-| Quote | Geist Mono, 18px/30px | Testimonial |
+| Quote | Geist Mono, 14px/23.33px | Testimonial |
 | Project caption | Geist Mono, 14px/20px | Medium title, regular description and link |
 | Handwriting | Caveat, 19px semibold and 15px regular | Caption and date |
 
 ## Portfolio
 
-At 1440px, center a 672px reading column with 120px above and below. Leave 80px between sections. Pair the name with a slash, role and 48 × 20px brand mark. Leave 24px before the bio. Overlap the 22px company logos by 6px with a 2px paper ring.
+At 1440px, center a 672px reading column with 120px above and below. Leave 80px between sections. Pair the name with a slash, role and employer in plain text. Leave 24px before the bio. Center the four 22px company logos vertically in the bio with 2px gaps. Keep the line height unchanged. Use the body color for section headings.
 
 - Place a single Manrisk feature 16px below the 32px heading row. Center the 1040 × 693px stage. Round the stage by 16px and inset screenshots by 36px with 12px corners. Set the caption 12px below, aligned to the reading column.
 - Space the experience heading 24px above the ruled list. Give each row 18px vertical padding and 24px between columns. On small screens group the role with the company.
-- Leave 16px before the quote and 24px before its attribution. Use a 28px avatar with 8px corners.
+- Leave 16px before the quote and 24px before its attribution. Set the quote in regular body-sized ink. Separate the author name and role by 6px. Use text only and matching 16px left and right arrows.
 - Center the 53 × 7 contribution grid inside a 12px rounded border with 16px padding. Use 9px squares with 2px corners, then a total and five-step legend. The pattern and total are a snapshot from the frame. The footer shows Jakarta local time.
 - At 720px or narrower use 24px gutters, 64px page padding and 56px section gaps. Use 10px stage and 6px screenshot corners. Allow captions, legend and identity to wrap.
 
 ## Engagement
 
-At 1462 × 760px, place the 672px header 80px from the top. Include a 32px reset button and a #696970 hint for dragging and opening photos. Leave 16px before the 632px scrolling viewport. On smaller screens keep the print size and allow the header to wrap.
+At 1462 × 760px, place the 672px header 80px from the top. Include a 32px reset button and the hint “Drag photos to move them” in #6F6F6F at 40% opacity. Use ink for the hint in high contrast mode. Leave 16px before the 632px scrolling viewport. On smaller screens keep the print size and allow the header to wrap.
 
 Arrange seven photos as 21 prints across three staggered rows on a 2072 × 951px board. Soften the viewport edges with progressive blur and a fade into the canvas. Portrait prints are 190 × 256px with 170 × 204px crops. Landscape prints are 256 × 190px with 204 × 170px crops and vertical captions on the right. Use embossed #FFFDF8 paper, a 1px #DAD6CD edge, 9px padding and a 41px caption strip. Apply a subtle inset shadow and rotate each print by up to 5 degrees.
 
-Drag prints to move them or drag the background to pan. Arrow keys pan the gallery or move a focused print by 16px. Double-click, double-tap or press Enter or Space to view the uncropped image over a 65% black backdrop. Close with Escape, the close button or a backdrop click. Reset restores the original arrangement without moving the viewport.
+Use the terracotta print accent for the 1px border during a press or drag and the 2px keyboard focus outline. Keep this accent local to the board. Drag prints to move them or drag the background to pan. Arrow keys pan the gallery or move a focused print by 16px. Double-click, double-tap or press Enter or Space to view the uncropped image over a 65% black backdrop. Close with Escape, the close button or a backdrop click. Reset restores the original arrangement without moving the viewport.
 
 ## Motion
 

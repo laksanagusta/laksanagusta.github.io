@@ -5,6 +5,3 @@ document.addEventListener('pointerdown', () => {
 document.addEventListener('keydown', () => {
   document.documentElement.classList.remove('pointer-input');
 }, true);
-
-const gesture = document.querySelector('#instructions span');
-if (gesture && matchMedia('(pointer: coarse)').matches) gesture.textContent = 'Double-tap';
