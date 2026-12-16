@@ -1,62 +1,45 @@
-(() => {
-  const trigger = document.querySelector('[data-contact-trigger]');
-  const dialog = document.querySelector('#contact-options');
+const card = document.querySelector('.project');
+const dialog = document.querySelector('dialog');
+card.querySelector('a').addEventListener('click', (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  document.querySelector('#study-title').textContent = card.querySelector('h3').textContent;
+  document.querySelector('#study-content').replaceChildren(
+    card.querySelector('template').content.cloneNode(true),
+    card.querySelector('img').cloneNode()
+  );
+  dialog.showModal();
+  dialog.scrollTop = 0;
+});
+dialog.addEventListener('click', (event) => {
+  if (event.target === dialog) dialog.close();
+});
 
-  if (!trigger || !dialog || typeof dialog.showModal !== 'function') return;
+// Each row contains the 53 weekly activity levels for one weekday in the design.
+const rows = [
+  '00000000000000000000000121110012211111111010111022121',
+  '00000010000000000010001121110012111110110000010112111',
+  '00000000001000000010111121110113111111100011010314342',
+  '00000000000110000100111111110012211111100010011113342',
+  '00000000000110110110001111110011111110000010011211142',
+  '00000000000000000001001111100011111110110001001221131',
+  '00000000000000000101011111100021211111100011111211210',
+];
+const heatmap = document.querySelector('.heatmap');
+for (const level of rows.join('')) {
+  const cell = document.createElement('i');
+  cell.dataset.level = level;
+  heatmap.append(cell);
+}
 
-  const closeButton = dialog.querySelector('[data-contact-close]');
-  const focusableSelector = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-  let closeTimer;
-
-  const finishClose = () => {
-    window.clearTimeout(closeTimer);
-    dialog.close();
-    dialog.classList.remove('is-closing', 'is-visible');
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.focus();
-  };
-
-  const closeDialog = () => {
-    if (!dialog.open || dialog.classList.contains('is-closing')) return;
-    dialog.classList.remove('is-visible');
-    dialog.classList.add('is-closing');
-    closeTimer = window.setTimeout(finishClose, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
-  };
-
-  trigger.addEventListener('click', (event) => {
-    event.preventDefault();
-    window.clearTimeout(closeTimer);
-    dialog.showModal();
-    trigger.setAttribute('aria-expanded', 'true');
-    requestAnimationFrame(() => {
-      dialog.classList.add('is-visible');
-      closeButton?.focus();
-    });
-  });
-
-  closeButton?.addEventListener('click', closeDialog);
-
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) closeDialog();
-  });
-
-  dialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    closeDialog();
-  });
-
-  dialog.addEventListener('keydown', (event) => {
-    if (event.key !== 'Tab') return;
-    const focusable = [...dialog.querySelectorAll(focusableSelector)].filter((element) => element.offsetParent !== null);
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
-})();
+const clock = document.querySelector('#clock');
+const jakarta = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Jakarta', hour: 'numeric', minute: '2-digit', hour12: true,
+});
+function updateClock() {
+  const now = new Date();
+  clock.dateTime = now.toISOString();
+  clock.textContent = jakarta.format(now).replace(/\s/g, '').toLowerCase();
+}
+updateClock();
+setInterval(updateClock, 10000);
